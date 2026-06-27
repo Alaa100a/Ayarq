@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Telegram Commerce OS</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0b1220;
+  color:white;
+}
+
+.hero {
+  text-align:center;
+  padding:80px 20px;
+  background: linear-gradient(135deg,#1b2a4a,#0b1220);
+}
+
+.badge {
+  background:#ffcc00;
+  color:black;
+  padding:6px 12px;
+  border-radius:20px;
+  display:inline-block;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+h1 { font-size:42px; }
+
+.btn {
+  padding:14px 25px;
+  background:#4f7cff;
+  border:none;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.section {
+  padding:60px 20px;
+  text-align:center;
+}
+
+.card {
+  background:#121a2b;
+  padding:20px;
+  border-radius:12px;
+  margin:10px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:#121a2b;
+  padding:25px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+}
+
+input {
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:8px;
+}
+
+.small {
+  opacity:0.7;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🔥 AppSumo Lifetime Deal</div>
+
+  <h1>Telegram Commerce OS</h1>
+
+  <p>Full eCommerce system inside Telegram with wallet, orders, coupons & affiliates.</p>
+
+  <button class="btn" onclick="openModal()">Get Lifetime Deal</button>
+
+  <p class="small">👥 Trusted by <span id="users">4820</span>+ users worldwide</p>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+  <h2>🚀 Why this product?</h2>
+
+  <div class="grid">
+    <div class="card">🛍️ Full Store System</div>
+    <div class="card">💳 Wallet & Payments</div>
+    <div class="card">🎟️ Coupons System</div>
+    <div class="card">🤝 Affiliate System</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <h3>Complete Your Purchase</h3>
+
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <input type="text" id="code" placeholder="AppSumo Code">
+
+    <button class="btn" onclick="submitForm()">Submit</button>
+
+    <p id="msg" class="small"></p>
+
+  </div>
+</div>
+
+<script>
+
+// Fake live users counter
+let users = 4820;
+setInterval(() => {
+  users += Math.floor(Math.random()*3);
+  document.getElementById("users").innerText = users;
+}, 3000);
+
+// open modal
+function openModal(){
+  document.getElementById("modal").style.display="flex";
+}
+
+// submit
+function submitForm(){
+  let email = document.getElementById("email").value;
+  let code = document.getElementById("code").value;
+
+  if(email === "" || code === ""){
+    document.getElementById("msg").innerText = "Please fill all fields";
+    return;
+  }
+
+  document.getElementById("msg").innerText =
+  "✅ تم إرسال تعليمات الشراء إلى بريدك الإلكتروني";
+
+  setTimeout(()=>{
+    document.getElementById("modal").style.display="none";
+  },2000);
+}
+
+</script>
+
+</body>
+</html>
